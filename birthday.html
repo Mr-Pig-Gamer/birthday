@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Palivila Sree Chaotra</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ffe6f0, #fff0e6);
+    overflow-x: hidden;
+    text-align: center;
+  }
+
+  /* Confetti */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: #ffcc00;
+    top: -10px;
+    animation: fall 5s linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* Balloons */
+  .balloon {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background-color: red;
+    border-radius: 50% 50% 50% 50%;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-30px); }
+    100% { transform: translateY(0); }
+  }
+
+  /* Birthday Text */
+  h1 {
+    font-size: 3em;
+    color: #ff3399;
+    margin-top: 50px;
+    text-shadow: 2px 2px #ffd9ec;
+    animation: pop 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes pop {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.05); }
+  }
+
+  /* Cake Styling */
+  .cake {
+    position: relative;
+    width: 120px;
+    margin: 20px auto 0 auto;
+  }
+
+  .layer {
+    width: 100%;
+    height: 40px;
+    background-color: #ff9999;
+    border-radius: 10px;
+    margin-bottom: 5px;
+  }
+
+  .layer1 { background-color: #ff6666; }
+  .layer2 { background-color: #ff9999; }
+
+  .candle {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 10px;
+    height: 30px;
+    background-color: yellow;
+    border-radius: 2px;
+  }
+
+  .candle::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 10px;
+    background-color: orange;
+    border-radius: 50%;
+    animation: flicker 0.5s infinite alternate;
+  }
+
+  @keyframes flicker {
+    0% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+    50% { transform: translateX(-50%) scaleY(1.2); opacity: 0.8; }
+    100% { transform: translateX(-50%) scaleY(0.9); opacity: 1; }
+  }
+
+  /* Button */
+  .message-button {
+    margin-top: 30px;
+    padding: 15px 25px;
+    font-size: 1.2em;
+    background-color: #ff66b2;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px #ffb3d9;
+  }
+
+  /* Popup */
+  #popupMessage {
+    display: none;
+    position: fixed;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 600px;
+    background-color: #fff0f5;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #ff99cc;
+    font-size: 1em;
+    color: #330033;
+    text-align: left;
+    line-height: 1.4;
+  }
+
+  #popupMessage button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #ff66b2;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* Random Photo Placeholders */
+  .photo-left1, .photo-left2, .photo-right1, .photo-right2, .photo-right3,
+  .photo-random1, .photo-random2, .photo-random3, .photo-random4, .photo-random5,
+  .photo-random6, .photo-random7, .photo-random8, .photo-random9, .photo-random10 {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background-color: #ffcce6;
+    border-radius: 10px;
+    box-shadow: 2px 2px 10px #ffb3d9;
+  }
+
+  /* Positions for all 15 photos */
+  .photo-left1 { top: 120px; left: 20px; transform: rotate(-10deg);}
+  .photo-left2 { top: 250px; left: 50px; transform: rotate(5deg);}
+  .photo-right1 { top: 100px; right: 30px; transform: rotate(15deg);}
+  .photo-right2 { top: 200px; right: 70px; transform: rotate(-5deg);}
+  .photo-right3 { top: 350px; right: 50px; transform: rotate(10deg);}
+  .photo-random1 { top: 50px; left: 150px; transform: rotate(-15deg);}
+  .photo-random2 { top: 300px; left: 120px; transform: rotate(10deg);}
+  .photo-random3 { top: 450px; left: 200px; transform: rotate(-5deg);}
+  .photo-random4 { top: 80px; right: 150px; transform: rotate(20deg);}
+  .photo-random5 { top: 250px; right: 180px; transform: rotate(-10deg);}
+  .photo-random6 { top: 400px; right: 200px; transform: rotate(5deg);}
+  .photo-random7 { top: 150px; left: 300px; transform: rotate(-12deg);}
+  .photo-random8 { top: 350px; left: 400px; transform: rotate(8deg);}
+  .photo-random9 { top: 500px; right: 300px; transform: rotate(-7deg);}
+  .photo-random10 { top: 600px; left: 250px; transform: rotate(12deg);}
+</style>
+</head>
+<body>
+
+<!-- Confetti -->
+<div class="confetti"></div>
+<div class="confetti" style="left:20%; background-color:#ff66b2;"></div>
+<div class="confetti" style="left:40%; background-color:#ff3399;"></div>
+<div class="confetti" style="left:60%; background-color:#ffcc66;"></div>
+<div class="confetti" style="left:80%; background-color:#ff99ff;"></div>
+
+<!-- Balloons -->
+<div class="balloon" style="left:10%; background-color:#ff6666;"></div>
+<div class="balloon" style="left:30%; background-color:#66ccff;"></div>
+<div class="balloon" style="left:50%; background-color:#ffcc33;"></div>
+<div class="balloon" style="left:70%; background-color:#cc66ff;"></div>
+<div class="balloon" style="left:90%; background-color:#ff3399;"></div>
+
+<!-- Birthday Text -->
+<h1>Happy Birthday Palivila Sree Chaotra 🎉</h1>
+
+<!-- Cake with Candle -->
+<div class="cake">
+  <div class="layer layer1"></div>
+  <div class="layer layer2"></div>
+  <div class="candle"></div>
+</div>
+
+<!-- 15 Random Photo Placeholders -->
+<div class="photo-left1"><img src="pics/chaotra.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-left2"><img src="pics/chaotra 2.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-right1"><img src="pics/chaotra 3.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-right2"><img src="pics/chaotra 4.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-right3"><img src="pics/chaotra 5.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random1"><img src="pics/chaotra 6.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random2"><img src="pics/chaotra 7.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random3"><img src="pics/chaotra 8.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random4"><img src="pics/chaotra 9.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random5"><img src="pics/chaotra 10.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random6"><img src="pics/chaotra 11.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random7"><img src="pics/chaotra 12.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random8"><img src="pics/chaotra 13.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random9"><img src="pics/chaotra 14.png" width="150" height="150" style="border-radius:10px;"></div>
+<div class="photo-random10"><img src="pics/chaotra 15.png" width="150" height="150" style="border-radius:10px;"></div>
+
+<!-- Message Button -->
+<button class="message-button" onclick="showMessage()">Message from cool guy Shreehan</button>
+
+<!-- Popup Message -->
+<div id="popupMessage">
+  HAPPY BIRTHDAY CHAOOTRAAAA, U ARE 16 WOHOOOOO!!!, YEYEYEYEY, U HVE BEEN MY BESTEST FREND FOR 2-3 YEARS, U HAVE ALWAYS HELPED ME ON MY LOW TIMES, I HAVE HELPED U IN UR LOW TIMES, I HOPE WE CONTINUE TS FOREVER, I AM ALWAYS HERE TO LISTEN U YAP ABT UR DAY, JUST BE HAPPY, GET GOOD AMT OF SLEEP, IGNORE ALL THE BAD THINGS THAT HAPPENS AND BE HAPPY.... AND ONCE AGAIN HAPPY BIRTHDAY,  MANY RETURNS OF DAY....(WANTED TO WRITE MORE BUT THE PAGE BECOMES UGLY THEN)
+  <br>
+  <button onclick="closeMessage()">Close</button>
+</div>
+
+<script>
+  function showMessage() {
+    document.getElementById('popupMessage').style.display = 'block';
+  }
+  function closeMessage() {
+    document.getElementById('popupMessage').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
+
